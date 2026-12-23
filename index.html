@@ -5069,5 +5069,86 @@ table{max-width:100%;display:block;overflow-x:auto}
 })();
 </script>
 
+
+<style id="ataduty-expansion-style">
+#ataduty-expansion{direction:rtl;margin:28px auto;max-width:1180px;padding:22px;color:#f8f5ff}
+#ataduty-expansion .ae-card{background:linear-gradient(145deg,#17132b,#24183d);border:1px solid #6d4ba5;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0005}
+#ataduty-expansion h2,#ataduty-expansion h3{color:#fff}
+#ataduty-expansion button,#ataduty-expansion input{font:inherit}
+#ataduty-expansion button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#7c3aed,#c026d3);color:white;font-weight:800;cursor:pointer;margin:4px}
+#ataduty-expansion button.secondary{background:#39304e}
+#ataduty-expansion input{background:#100d1c;color:white;border:1px solid #7054a0;border-radius:10px;padding:11px;width:min(100%,420px)}
+#ae-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+#ae-play{min-height:180px;line-height:2}
+#ae-feedback{font-weight:900;color:#facc15;min-height:28px}
+#ae-admin-page[hidden],#ae-game-area[hidden]{display:none}
+#ae-avatar-preview{font-size:30px}
+</style>
+<section id="ataduty-expansion" aria-label="بازی‌های تازه عطا دیوتی">
+ <div class="ae-card">
+  <h2>🧠 بخش تازه عطا دیوتی</h2>
+  <p>بازی‌های قبلی دست‌نخورده باقی می‌مانند. اینجا دو بازی تازه با مرحله‌های بسیار دشوار اضافه شده‌اند.</p>
+  <div id="ae-games">
+   <div class="ae-card"><h3>🔐 اتاق فرار</h3><p>سرنخ‌ها را پیدا کن، رمز را کشف کن و از اتاق خارج شو.</p><button type="button" data-start="escape">شروع اتاق فرار</button></div>
+   <div class="ae-card"><h3>🧠 مغز بی‌نهایت</h3><p>معماهای ریاضی، منطقی، الگویی و رمزگشایی.</p><button type="button" data-start="brain">شروع مغز بی‌نهایت</button></div>
+  </div>
+  <div id="ae-game-area" class="ae-card" hidden>
+   <h3 id="ae-game-title"></h3><p id="ae-level"></p><div id="ae-play"></div>
+   <input id="ae-answer" autocomplete="off" placeholder="جوابت را بنویس…"/>
+   <div><button id="ae-submit" type="button">بررسی جواب</button><button class="secondary" id="ae-hint" type="button">راهنمایی</button><button class="secondary" id="ae-next" type="button" hidden>مرحله بعد</button><button class="secondary" id="ae-close" type="button">بازگشت</button></div>
+   <div id="ae-feedback" aria-live="polite"></div><p>⭐ امتیاز این بخش: <b id="ae-score">۰</b></p>
+  </div>
+ </div>
+ <div class="ae-card">
+  <h2>👤 آواتار و پروفایل</h2><p>آواتار انتخابی‌ات را از گالری بالای سایت انتخاب کن. این بخش انتخاب فعلی را نشان می‌دهد.</p>
+  <p id="ae-avatar-preview">🎮</p><p id="ae-avatar-name">هنوز آواتاری انتخاب نشده</p>
+  <button type="button" id="ae-open-avatars">رفتن به گالری آواتارها</button>
+ </div>
+ <div class="ae-card">
+  <h2>🛠️ مدیریت و ویرایش</h2><p>صفحه جداگانه تنظیمات این نسخه. این پنل محلی است و ورود مدیر واقعی یا تغییرات سراسری سرور را جایگزین نمی‌کند.</p>
+  <button type="button" id="ae-admin-open">باز کردن صفحه مدیریت</button>
+ </div>
+ <div id="ae-admin-page" class="ae-card" hidden>
+  <h2>🛠️ صفحه مدیریت عطا دیوتی</h2><p>تنظیمات نمایشی این مرورگر ذخیره می‌شوند؛ برای مدیریت امن کاربران و امتیازهای همه، اتصال سرور لازم است.</p>
+  <label>عنوان بخش بازی‌ها<br/><input id="ae-admin-title" maxlength="70" value="بخش تازه عطا دیوتی"/></label>
+  <p><button type="button" id="ae-admin-save">ذخیره عنوان</button><button type="button" class="secondary" id="ae-admin-back">بستن صفحه مدیریت</button></p>
+  <p id="ae-admin-msg" aria-live="polite"></p>
+ </div>
+</section>
+<script id="ataduty-expansion-script">
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const bank={
+ escape:[
+  {q:'روی دیوار نوشته شده: «من عددی دو رقمی‌ام. رقم دهگانم دو برابر یکانم است و مجموع رقم‌هایم ۹ است.» رمز چیست؟',a:['63','۶۳'],h:'اگر یکان ۳ باشد، دهگان ۶ می‌شود.'},
+  {q:'سه کلید A و B و C داریم. فقط یکی در را باز می‌کند. روی A نوشته «کلید B درست است»، روی B نوشته «کلید C درست نیست»، روی C نوشته «من درست نیستم». فقط یکی از نوشته‌ها راست است. کدام کلید؟',a:['a','کلید a','کلید ای'],h:'فرض کن هر کلید را امتحان می‌کنی؛ فقط حالت با یک جمله راست پذیرفته است.'},
+  {q:'رمز نهایی: کوچک‌ترین عدد مثبت که هم بر ۶ و هم بر ۸ بخش‌پذیر است و مربع کامل نیست؟',a:['24','۲۴'],h:'ک.م.مِ ۶ و ۸ را پیدا کن.'},
+  {q:'مرحله رئیس: دنباله ۲، ۶، ۱۲، ۲۰، ۳۰، ؟ هر بار حاصل‌ضرب دو عدد پیاپی است.',a:['42','۴۲'],h:'الگو: ۱×۲، ۲×۳، ۳×۴…'}
+ ],
+ brain:[
+  {q:'غیرممکنِ منطقی: اگر همه‌ی «زِر»ها «مور» باشند و هیچ «مور»ی «تال» نباشد، آیا ممکن است یک زِر تال باشد؟',a:['نه','خیر'],h:'زِرها کاملاً داخل گروه مور هستند.'},
+  {q:'عدد بعدی چیست؟ ۱، ۲، ۶، ۲۴، ۱۲۰، ؟',a:['720','۷۲۰'],h:'هر بار در عدد بعدی ضرب می‌شود.'},
+  {q:'سه جعبه با برچسب‌های «سیب»، «پرتقال»، «مخلوط» داریم و هر سه برچسب اشتباه‌اند. با برداشتن فقط یک میوه از یک جعبه، از کدام جعبه باید برداری؟',a:['مخلوط','جعبه مخلوط'],h:'از جعبه‌ای شروع کن که برچسب «مخلوط» دارد؛ چون حتماً مخلوط نیست.'},
+  {q:'مرحله رئیس: عددی سه رقمی داریم. رقم صدگان ۲ برابر یکان است، دهگان ۳ است و مجموع رقم‌ها ۱۲ است. عدد چیست؟',a:['633','۶۳۳'],h:'اگر یکان ۳ باشد، صدگان ۶ می‌شود.'}
+ ]};
+let game='',idx=0,score=Number(localStorage.getItem('ataduty-exp-score')||0),solved=false;
+const norm=s=>(s||'').toString().trim().toLowerCase().replace(/\s/g,'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+function render(){const q=bank[game][idx];$('ae-game-title').textContent=game==='escape'?'🔐 اتاق فرار':'🧠 مغز بی‌نهایت';$('ae-level').textContent=`مرحله ${idx+1} از ${bank[game].length} — ${idx===bank[game].length-1?'غیرممکن / رئیس معماها':'سختی افزایشی'}`;$('ae-play').textContent=q.q;$('ae-answer').value='';$('ae-feedback').textContent='';$('ae-next').hidden=true;$('ae-submit').disabled=false;solved=false;$('ae-score').textContent=score.toLocaleString('fa-IR');}
+document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>{game=b.dataset.start;idx=0;$('ae-game-area').hidden=false;$('ae-games').hidden=true;render();$('ae-answer').focus()}));
+$('ae-submit').addEventListener('click',()=>{if(solved)return;const q=bank[game][idx];if(q.a.map(norm).includes(norm($('ae-answer').value))){solved=true;score+=idx===bank[game].length-1?100:25;localStorage.setItem('ataduty-exp-score',String(score));$('ae-feedback').textContent='درست گفتی! ⭐ امتیاز گرفتی.';$('ae-score').textContent=score.toLocaleString('fa-IR');$('ae-next').hidden=false;$('ae-submit').disabled=true;}else $('ae-feedback').textContent='جواب درست نیست؛ دوباره فکر کن!'}); 
+$('ae-hint').addEventListener('click',()=>{$('ae-feedback').textContent='💡 '+bank[game][idx].h});
+$('ae-next').addEventListener('click',()=>{if(idx<bank[game].length-1){idx++;render()}else{$('ae-feedback').textContent='🏆 این مسیر را تمام کردی! می‌توانی بازی دیگر را هم امتحان کنی.';$('ae-next').hidden=true}});
+$('ae-close').addEventListener('click',()=>{$('ae-game-area').hidden=true;$('ae-games').hidden=false});
+$('ae-admin-open').addEventListener('click',()=>{$('ae-admin-page').hidden=false;$('ae-game-area').hidden=true;$('ae-games').hidden=true;$('ae-admin-title').value=localStorage.getItem('ataduty-exp-title')||'بخش تازه عطا دیوتی';$('ae-admin-page').scrollIntoView({behavior:'smooth',block:'center'})});
+$('ae-admin-back').addEventListener('click',()=>{$('ae-admin-page').hidden=true;$('ae-games').hidden=false});
+$('ae-admin-save').addEventListener('click',()=>{const v=$('ae-admin-title').value.trim();if(!v){$('ae-admin-msg').textContent='عنوان خالی است.';return}localStorage.setItem('ataduty-exp-title',v);$('ataduty-expansion').querySelector('h2').textContent=v;$('ae-admin-msg').textContent='عنوان در همین مرورگر ذخیره شد.'});
+$('ae-open-avatars').addEventListener('click',()=>{$('profile-avatar-studio')?.scrollIntoView({behavior:'smooth',block:'center'})});
+function avatar(){const picked=localStorage.getItem('ataduty-selected-avatar');$('ae-avatar-name').textContent=picked||'از گالری آواتارها انتخاب کن';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(b){const name=b.dataset.avatar;localStorage.setItem('ataduty-selected-avatar',name);$('ae-avatar-name').textContent=name;$('ae-avatar-preview').textContent='🧑‍🚀';}});
+avatar();
+const saved=localStorage.getItem('ataduty-exp-title');if(saved)$('ataduty-expansion').querySelector('h2').textContent=saved;
+})();
+</script>
+
 </body>
 </html>
