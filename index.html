@@ -2160,6 +2160,39 @@ table{max-width:100%;display:block;overflow-x:auto}
 .rank-note{max-width:760px;margin:14px auto 0;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
 @media(max-width:600px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-section{padding:42px 0}}
 </style>
+
+<style id="ataduty-home-top10-style">
+.home-top10{padding:42px 0;background:linear-gradient(180deg,rgba(8,8,20,.96),rgba(22,12,42,.94))}
+.top10-board{max-width:760px;margin:18px auto;border:1px solid rgba(168,85,247,.4);border-radius:18px;overflow:hidden;background:rgba(17,17,32,.88);box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.top10-head,.top10-row{display:grid;grid-template-columns:75px 1fr 125px;gap:12px;align-items:center;padding:13px 18px}
+.top10-head{font-weight:900;color:#e9d5ff;background:rgba(124,58,237,.2);border-bottom:1px solid rgba(168,85,247,.25)}
+#home-top10-list{list-style:none;margin:0;padding:0;counter-reset:toprank}
+#home-top10-list li{counter-increment:toprank}
+.top10-row{border-bottom:1px solid rgba(255,255,255,.07);color:#f4efff}
+.top10-row:last-child{border-bottom:0}
+.top10-position{font-weight:950;color:#f0abfc}
+.top10-position:before{content:counter(toprank,decimal)}
+.top10-score{font-weight:900;color:#67e8f9;text-align:end;white-space:nowrap}
+.top10-empty{padding:22px;text-align:center;color:#c4b5fd}
+.top10-note{max-width:760px;margin:8px auto;color:#aaa5ba;text-align:center;font-size:12px;line-height:1.9}
+@media(max-width:520px){.top10-head,.top10-row{grid-template-columns:48px 1fr 92px;padding:12px 10px;gap:8px;font-size:13px}.home-top10{padding:32px 0}}
+</style>
+
+<style id="ataduty-user-features">
+.account-tools{margin-top:10px;width:100%;display:grid;gap:8px}.account-tools[hidden],#profile-edit-panel[hidden]{display:none!important}
+#profile-edit-panel{display:grid;gap:7px;text-align:right;padding:10px;border:1px solid #a78bfa66;border-radius:12px;background:#ffffff0b}
+#profile-edit-panel input{width:100%;padding:10px;border-radius:9px;border:1px solid #777;background:#111827;color:#fff}
+.account-avatar-note,.profile-edit-note{font-size:11px;color:#b8b8d5}.acc-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.contact-number{font-size:23px;font-weight:900;direction:ltr;text-align:center}.contact-number a{color:#ffd36b!important;text-decoration:none}
+.surprise-fortune{padding:30px 0}.fortune-card{display:flex;align-items:center;gap:20px;padding:24px;border:1px solid #c084fc66;border-radius:22px;background:linear-gradient(120deg,#17143b,#2a1740,#122c3a);color:#fff}
+.fortune-icon{font-size:62px}.fortune-card h2{margin:5px 0;color:#ffe7a7}.fortune-card p{color:#d8e2f5}.fortune-result{font-weight:800;min-height:28px;color:#ffe58a}
+.difficulty-label{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:900;background:#14532d;color:#bbf7d0}
+.boss-chat-box{max-width:760px;margin:auto;padding:16px;border:1px solid #8b5cf666;border-radius:18px;background:#111326}.boss-chat-log{height:220px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:8px}
+.boss-msg{max-width:88%;padding:10px 13px;border-radius:13px;background:#272344;color:#fff;line-height:1.8}.boss-msg.user{align-self:flex-end;background:#164e63}.boss-msg.boss{align-self:flex-start}
+.boss-chat-form{display:flex;gap:8px;margin:12px 0}.boss-chat-form input{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #777;background:#080d1b;color:white}
+.boss-chat-form button{padding:10px 18px;border:0;border-radius:10px;background:linear-gradient(120deg,#7c3aed,#db2777);color:white;font-weight:800}.boss-chat-box>small{color:#aaa;font-size:11px}
+@media(max-width:600px){.fortune-card{align-items:flex-start;padding:16px;gap:12px}.fortune-icon{font-size:42px}.boss-chat-form{flex-direction:column}.boss-chat-form button{width:100%}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -2307,6 +2340,13 @@ table{max-width:100%;display:block;overflow-x:auto}
 <div class="stat"><b>رایگان</b><span>اجرای بازی‌ها</span></div>
 <div class="stat"><b>آنلاین؟</b><span>نیازمند اتصال سرور</span></div>
 </div>
+<section class="home-top10" id="home-top10">
+  <div class="wrap">
+    <div class="sec-head"><h2>🏆 ۱۰ نفر برتر عطا دیوتی</h2><p class="lead">جدول بر اساس بهترین امتیازهای ثبت‌شده در بازی‌های همین دستگاه مرتب می‌شود.</p></div>
+    <div class="top10-board"><div class="top10-head"><span>رتبه</span><span>رکورد بازی</span><span>امتیاز</span></div><ol id="home-top10-list"><li class="top10-empty">هنوز امتیازی ثبت نشده؛ اولین قهرمان تو باش! 🎮</li></ol></div>
+    <p class="top10-note">این جدول فعلاً محلی است و رکوردهای مرورگر فعلی را نشان می‌دهد؛ برای رتبه‌بندی واقعی کاربران در همه دستگاه‌ها باید سرور وصل شود.</p>
+  </div>
+</section>
 <div class="yalda" id="yalda">
 <div class="wrap">
 <div aria-hidden="true" class="lights"></div>
@@ -2424,6 +2464,13 @@ table{max-width:100%;display:block;overflow-x:auto}
 </div>
 <div class="leaderboard" id="local-leaderboard"><h3>🏆 رتبه‌بندی کاربران</h3><p>این جدول فقط رکوردهای ذخیره‌شده در مرورگر فعلی را نشان می‌دهد؛ جدول جهانی نیست.</p><ol id="leaderboard-list"><li>هنوز رکوردی ثبت نشده است.</li></ol></div> </div> </section>
 <section class="rank-section" id="world-ranks"><div class="wrap"><div class="sec-head"><h2>🌍 لیگ و رتبه‌بندی بازیکنان</h2><p class="lead">از نوب شروع کن و تا بالاترین رده‌ی عطا دیوتی پیش برو!</p></div><div class="my-rank-card" id="my-rank-card"><div>🏆 جایگاه فعلی تو در لیگ عطا دیوتی</div><div class="my-rank-number" id="my-rank-number">رتبه ۱</div><div class="my-rank-name" id="my-rank-name">🎮 نوب</div><div class="my-rank-meta" id="my-rank-meta">۰ امتیاز · از ۱۶ رده</div></div><div class="rank-progress"><div id="rank-current-label">رتبه فعلی: نوب</div><div class="track"><div class="fill" id="rank-progress-fill"></div></div><small id="rank-next-label">برای رسیدن به رتبه بعدی امتیاز جمع کن.</small></div><div class="rank-grid" id="rank-grid"></div><p class="rank-note">امتیاز و رتبه در این نسخه روی همین مرورگر محاسبه و ذخیره می‌شود. این‌ها رده‌های لیگ هستند، نه جایگاه جهانی واقعی؛ برای جدول جهانی مشترک بین همه کاربران باید سایت به سرور و پایگاه داده متصل شود.</p></div></section>
+<section class="surprise-fortune" id="surprise-fortune">
+  <div class="wrap fortune-card"><div class="fortune-icon">🔮</div><div>
+    <span class="tag">اتفاق شانسی</span><h2>فال ناگهانی</h2><p>یک دکمه بزن و پیام شانسی امروزت را بگیر!</p>
+    <button class="btn btn-main" id="fortune-draw" type="button">✨ فال من را بگیر</button>
+    <p class="fortune-result" id="fortune-result" aria-live="polite">هنوز فالی نگرفتی...</p>
+  </div></div>
+</section>
 <section id="games">
 <div class="wrap">
 <div class="sec-head">
@@ -2433,7 +2480,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 <div class="grid">
 <div aria-label="بازی یلدای برفی" class="card" data-game="yalda" role="button" tabindex="0">
 <div class="thumb t7"><span class="badge">ویژه</span>🍉</div>
-<div class="card-body">
+<div class="card-body"><span class="difficulty-label easy">درجه: آسان</span>
 <h3>یلدای برفی</h3>
 <p>انار و هندوانه و فال حافظ را در سینی بگیر و از ذغال دوری کن.</p>
 <div class="meta"><span class="genre">مناسبتی</span><span class="players">ویژه‌ی شب چله</span></div>
@@ -2441,7 +2488,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 </div>
 <div aria-label="بازی کهکشان گمشده" class="card" data-game="space" role="button" tabindex="0">
 <div class="thumb t1"><span class="badge">پرطرفدار</span>🚀</div>
-<div class="card-body">
+<div class="card-body"><span class="difficulty-label easy">درجه: آسان‌شده</span>
 <h3>کهکشان گمشده</h3>
 <p>سفری فضایی در میان سیارات ناشناخته و نبردهای هوایی.</p>
 <div class="meta"><span class="genre">اکشن</span><span class="players">۱۴٬۲۰۰ بازیکن</span></div>
@@ -2449,7 +2496,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 </div>
 <div aria-label="بازی جزیره بقا" class="card" data-game="island" role="button" tabindex="0">
 <div class="thumb t2">🏝️</div>
-<div class="card-body">
+<div class="card-body"><span class="difficulty-label easy">درجه: آسان</span>
 <h3>جزیره‌ی بقا</h3>
 <p>منابع جمع کن، پناهگاه بساز و در برابر طوفان دوام بیار.</p>
 <div class="meta"><span class="genre">بقا</span><span class="players">۹٬۸۰۰ بازیکن</span></div>
@@ -2457,7 +2504,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 </div>
 <div aria-label="بازی قلمرو سایه‌ها" class="card" data-game="shadow" role="button" tabindex="0">
 <div class="thumb t3"><span class="badge">جدید</span>⚔️</div>
-<div class="card-body">
+<div class="card-body"><span class="difficulty-label easy">درجه: آسان</span>
 <h3>قلمرو سایه‌ها</h3>
 <p>نبرد تن‌به‌تن قرون وسطایی با کلاس‌های مختلف قهرمان.</p>
 <div class="meta"><span class="genre">نبرد</span><span class="players">۲۱٬۵۰۰ بازیکن</span></div>
@@ -2465,7 +2512,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 </div>
 <div aria-label="بازی لیگ خیابانی" class="card" data-game="penalty" role="button" tabindex="0">
 <div class="thumb t4">⚽</div>
-<div class="card-body">
+<div class="card-body"><span class="difficulty-label easy">درجه: آسان</span>
 <h3>لیگ خیابانی</h3>
 <p>فوتبال سریع خیابانی با تیم‌های کوچک و گل‌های دیدنی.</p>
 <div class="meta"><span class="genre">ورزشی</span><span class="players">۱۷٬۳۰۰ بازیکن</span></div>
@@ -2473,7 +2520,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 </div>
 <div aria-label="بازی شتاب نهایی" class="card" data-game="sprint" role="button" tabindex="0">
 <div class="thumb t5">🏎️</div>
-<div class="card-body">
+<div class="card-body"><span class="difficulty-label easy">درجه: آسان‌شده</span>
 <h3>شتاب نهایی</h3>
 <p>مسابقات سرعتی شبانه با ماشین‌های قابل ارتقا.</p>
 <div class="meta"><span class="genre">مسابقه‌ای</span><span class="players">۱۲٬۰۰۰ بازیکن</span></div>
@@ -2481,20 +2528,20 @@ table{max-width:100%;display:block;overflow-x:auto}
 </div>
 <div aria-label="بازی ذهن‌آزما" class="card" data-game="mind" role="button" tabindex="0">
 <div class="thumb t6">🧩</div>
-<div class="card-body">
+<div class="card-body"><span class="difficulty-label easy">درجه: آسان</span>
 <h3>ذهن‌آزما</h3>
 <p>معماهای منطقی که هر مرحله سخت‌تر از قبلی می‌شود.</p>
 <div class="meta"><span class="genre">معمایی</span><span class="players">۶٬۴۰۰ بازیکن</span></div>
 </div>
 </div>
 <div aria-label="بازی واکنش سریع" class="card" data-game="reaction" role="button" tabindex="0">
-<div class="thumb t2">⚡</div><div class="card-body"><h3>واکنش سریع</h3><p>وقتی چراغ سبز شد سریع کلیک کن و رکوردت را ثبت کن.</p><div class="meta"><span class="genre">مهارتی</span><span class="players">تک‌نفره</span></div></div>
+<div class="thumb t2">⚡</div><div class="card-body"><span class="difficulty-label easy">درجه: آسان‌شده</span><h3>واکنش سریع</h3><p>وقتی چراغ سبز شد سریع کلیک کن و رکوردت را ثبت کن.</p><div class="meta"><span class="genre">مهارتی</span><span class="players">تک‌نفره</span></div></div>
 </div>
 <div aria-label="سنگ کاغذ قیچی" class="card" data-game="rps" role="button" tabindex="0">
-<div class="thumb t3">✊</div><div class="card-body"><h3>سنگ کاغذ قیچی</h3><p>با رقیب کامپیوتری بازی کن و امتیاز بگیر.</p><div class="meta"><span class="genre">سرگرمی</span><span class="players">تک‌نفره</span></div></div>
+<div class="thumb t3">✊</div><div class="card-body"><span class="difficulty-label easy">درجه: آسان</span><h3>سنگ کاغذ قیچی</h3><p>با رقیب کامپیوتری بازی کن و امتیاز بگیر.</p><div class="meta"><span class="genre">سرگرمی</span><span class="players">تک‌نفره</span></div></div>
 </div>
 <div aria-label="چالش ریاضی" class="card" data-game="math" role="button" tabindex="0">
-<div class="thumb t5">🧠</div><div class="card-body"><h3>چالش ریاضی</h3><p>در زمان محدود جواب محاسبه‌ها را پیدا کن.</p><div class="meta"><span class="genre">فکری</span><span class="players">تک‌نفره</span></div></div>
+<div class="thumb t5">🧠</div><div class="card-body"><span class="difficulty-label easy">درجه: آسان</span><h3>چالش ریاضی</h3><p>در زمان محدود جواب محاسبه‌ها را پیدا کن.</p><div class="meta"><span class="genre">فکری</span><span class="players">تک‌نفره</span></div></div>
 </div>
 </div>
 </div>
@@ -2617,7 +2664,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 </details>
 <details>
 <summary>اگر مشکلی پیش بیاید چطور تماس بگیرم؟</summary>
-<p>از طریق بخش پشتیبانی یا ایمیل پشتیبانی می‌توانی در هر ساعتی از شبانه‌روز پیام بگذاری. این نسخه هنوز سامانه‌ی پشتیبانی آنلاین ندارد.</p>
+<p>برای تماس با ما از شماره ۰۹۰۱۱۱۹۳۶۶۶ استفاده کن. چت آنلاین با مدیر در این نسخه به‌صورت محلی و آزمایشی کار می‌کند.</p>
 </details>
 </div>
 </div>
@@ -2655,6 +2702,12 @@ table{max-width:100%;display:block;overflow-x:auto}
 </details>
 </div>
 </section>
+<section class="boss-chat-section" id="boss-chat"><div class="wrap">
+  <div class="sec-head"><h2>💬 چت با رئیس عطا دیوتی</h2><p>پیام آزمایشی را بنویس؛ پاسخ‌های این نسخه خودکار و محلی هستند.</p></div>
+  <div class="boss-chat-box"><div class="boss-chat-log" id="boss-chat-log" aria-live="polite"><div class="boss-msg boss">👑 رئیس: سلام گیمر! چه کمکی از دستم برمیاد؟</div></div>
+  <form id="boss-chat-form" class="boss-chat-form"><input id="boss-chat-input" maxlength="240" placeholder="پیامت به رئیس..." required /><button type="submit">ارسال</button></form>
+  <small>این چت به شخص واقعی یا سرور وصل نیست؛ برای تماس مستقیم از شماره تماس با ما استفاده کن.</small></div>
+</div></section>
 <div class="cta" id="join">
 <div class="cta-box">
 <h2>همین حالا به بازی بپیوند</h2>
@@ -2675,6 +2728,16 @@ table{max-width:100%;display:block;overflow-x:auto}
 <span class="acc-pts" id="acc-pts">⭐ ۰ امتیاز</span>
  <span class="rank-mini" id="acc-rank-mini">🏅 رتبه فعلی<b>مبتدی</b></span>
 <button class="acc-btn" id="acc-btn" type="button">ورود / ثبت‌نام</button>
+<div class="account-tools" id="account-tools" hidden>
+  <button class="acc-btn" id="profile-edit-toggle" type="button">✏️ ویرایش حساب</button>
+  <div id="profile-edit-panel" hidden>
+    <label for="profile-edit-name">نام نمایشی جدید</label>
+    <input id="profile-edit-name" maxlength="20" placeholder="نام نمایشی" />
+    <button class="acc-btn" id="profile-edit-save" type="button">ذخیره تغییرات</button>
+    <p class="profile-edit-note" id="profile-edit-note" aria-live="polite"></p>
+  </div>
+  <small class="account-avatar-note">برای تغییر آواتار، از گالری آواتارها یکی را انتخاب کن.</small>
+</div>
 </div>
 </div>
 <div aria-labelledby="acc-title" aria-modal="true" id="acc-modal" role="dialog">
@@ -2838,19 +2901,41 @@ table{max-width:100%;display:block;overflow-x:auto}
   const scoreKey = 'atadaty-best-scores';
   const playKey = 'ataduty-game-play-counts';
   function readStore(key) { try { const v=JSON.parse(localStorage.getItem(key)||'{}'); return v && typeof v==='object' ? v : {}; } catch(e) { return {}; } }
+  function renderHomeTopTen() {
+    const list=document.getElementById('home-top10-list');
+    if(!list) return;
+    const records=readStore(scoreKey);
+    const plays=readStore(playKey);
+    const rows=Object.keys(gameNames).map(k=>({name:gameNames[k],score:Number(records[k])||0,plays:Number(plays[k])||0}))
+      .sort((a,b)=>b.score-a.score || b.plays-a.plays).slice(0,10);
+    list.innerHTML='';
+    if(!rows.some(r=>r.score>0)){
+      const empty=document.createElement('li'); empty.className='top10-empty';
+      empty.textContent='هنوز امتیازی ثبت نشده؛ اولین قهرمان تو باش! 🎮'; list.appendChild(empty); return;
+    }
+    rows.forEach(r=>{
+      const li=document.createElement('li'); li.className='top10-row';
+      const pos=document.createElement('span'); pos.className='top10-position';
+      const game=document.createElement('span'); game.textContent=r.name;
+      const score=document.createElement('span'); score.className='top10-score'; score.textContent=fa(r.score)+' امتیاز';
+      li.append(pos,game,score); list.appendChild(li);
+    });
+  }
   function renderLeaderboard() {
     const list = document.getElementById('leaderboard-list');
-    if (!list) return;
     const records = readStore(scoreKey);
     const plays = readStore(playKey);
     const rows = Object.keys(gameNames).map(k => ({key:k,name:gameNames[k],score:Number(records[k])||0,plays:Number(plays[k])||0}));
     rows.sort((a,b)=>b.score-a.score || b.plays-a.plays);
-    list.innerHTML = '';
-    rows.forEach(r => {
-      const li=document.createElement('li');
-      li.textContent = r.name+' — '+(r.score ? fa(r.score)+' امتیاز' : 'بدون رکورد')+' · '+fa(r.plays)+' بار بازی';
-      list.appendChild(li);
-    });
+    if(list){
+      list.innerHTML = '';
+      rows.forEach(r => {
+        const li=document.createElement('li');
+        li.textContent = r.name+' — '+(r.score ? fa(r.score)+' امتیاز' : 'بدون رکورد')+' · '+fa(r.plays)+' بار بازی';
+        list.appendChild(li);
+      });
+    }
+    renderHomeTopTen();
   }
   function saveLocalScore(gameKey, score) {
     if (!gameKey || !Number.isFinite(score)) return;
@@ -3051,7 +3136,7 @@ table{max-width:100%;display:block;overflow-x:auto}
       const ks = keys();
       let px = W / 2, py = H - 46;
       let shots = [], rocks = [], score = 0, tick = 0, dead = false;
-      let lives = 3, invuln = 0, nextWaveAt = 200;
+      let lives = 5, invuln = 0, nextWaveAt = 200;
 
       const toX = function (e) {
         const r = c.getBoundingClientRect();
@@ -3060,7 +3145,7 @@ table{max-width:100%;display:block;overflow-x:auto}
 
       function reset() {
         px = W / 2; shots = []; rocks = []; score = 0; tick = 0; dead = false;
-        lives = 3; invuln = 0; nextWaveAt = 200;
+        lives = 5; invuln = 0; nextWaveAt = 200;
         api.score(0);
         api.hint('با موس یا انگشت حرکت کن — ۳ جون داری');
       }
@@ -3078,13 +3163,13 @@ table{max-width:100%;display:block;overflow-x:auto}
           if (ks.k['arrowright']) px += 6;
           px = clamp(px, 24, W - 24);
 
-          const lvl = Math.min(2.6, 1 + Math.floor(tick / 300) * 0.15);
-          const gap = Math.max(14, 34 - Math.floor(tick / 300) * 3);
+          const lvl = 0.72; // حالت آسان: سرعت دشمن‌ها کمتر است
+          const gap = 58; // حالت آسان: فاصله‌ی دشمن‌ها بیشتر است
 
           if (tick % 9 === 0) shots.push({ x: px, y: py - 14 });
 
           if (tick % gap === 0) {
-            const fast = tick > 720 && Math.random() < 0.35;
+            const fast = false; // حالت آسان: دشمن سریع غیرفعال
             rocks.push({
               x: rnd(30, W - 30), y: -22,
               r: fast ? rnd(8, 13) : rnd(11, 22),
@@ -3569,10 +3654,10 @@ table{max-width:100%;display:block;overflow-x:auto}
       const ks = keys();
       const laneX = function (i) { return W / 2 + (i - 1) * W * 0.24; };
       const py = H - 74;
-      let lane = 1, cars = [], score = 0, tick = 0, speed = 3, dead = false;
+      let lane = 1, cars = [], score = 0, tick = 0, speed = 2, dead = false;
 
       function reset() {
-        lane = 1; cars = []; score = 0; tick = 0; speed = 3; dead = false;
+        lane = 1; cars = []; score = 0; tick = 0; speed = 2; dead = false;
         api.score(0);
         api.hint('با کلید چپ/راست یا لمس طرفین جابه‌جا شو');
       }
@@ -3592,7 +3677,7 @@ table{max-width:100%;display:block;overflow-x:auto}
             if (ks.k['arrowright'] || ks.k['d']) lane = clamp(lane + 1, 0, 2);
           }
 
-          if (tick % 26 === 0) cars.push({ lane: Math.floor(rnd(0, 3)), y: -60, w: 36, h: 60 });
+          if (tick % 42 === 0) cars.push({ lane: Math.floor(rnd(0, 3)), y: -60, w: 36, h: 60 });
           cars.forEach(function (car) { car.y += speed; });
           cars = cars.filter(function (car) { return car.y < H + 80; });
 
@@ -3606,7 +3691,7 @@ table{max-width:100%;display:block;overflow-x:auto}
             }
           }
 
-          speed = 3 + tick * 0.0022;
+          speed = Math.min(2.6, 2 + tick * 0.0005); // سرعت آرام‌تر در حالت آسان
           score = Math.floor(tick / 6);
           api.score(score);
         }
@@ -3756,7 +3841,7 @@ table{max-width:100%;display:block;overflow-x:auto}
       const result=document.createElement('p'); result.className='mini-result';
       box.append(msg,btn,result); stage.appendChild(box);
       let timer=null, started=0, state='idle', alive=true; api.score(0);
-      function reset(){ if(timer) clearTimeout(timer); state='waiting'; msg.textContent='صبر کن تا دکمه سبز شود...'; btn.textContent='منتظر بمان'; btn.style.background=''; result.textContent=''; timer=setTimeout(()=>{if(!alive)return;state='go';started=performance.now();btn.textContent='الان کلیک کن!';btn.style.background='#15803d';},1200+Math.random()*2600); }
+      function reset(){ if(timer) clearTimeout(timer); state='waiting'; msg.textContent='صبر کن تا دکمه سبز شود...'; btn.textContent='منتظر بمان'; btn.style.background=''; result.textContent=''; timer=setTimeout(()=>{if(!alive)return;state='go';started=performance.now();btn.textContent='الان کلیک کن!';btn.style.background='#15803d';},700+Math.random()*1300); }
       btn.addEventListener('click',()=>{ if(state==='idle'||state==='done'||state==='early'){reset();return;} if(state==='waiting'){state='early';if(timer)clearTimeout(timer);result.textContent='زود کلیک کردی! دوباره امتحان کن.';btn.textContent='تلاش دوباره';return;} if(state==='go'){const ms=Math.round(performance.now()-started);const pts=Math.max(0,1000-ms);api.score(pts);result.textContent='زمان واکنش: '+fa(ms)+' میلی‌ثانیه';msg.textContent='آفرین! هرچه عدد کمتر باشد بهتر است.';state='done';btn.textContent='دوباره بازی کن';btn.style.background='';}});
       return ()=>{alive=false;if(timer)clearTimeout(timer);};
     }
@@ -4170,9 +4255,9 @@ table{max-width:100%;display:block;overflow-x:auto}
     contact: {
       title: 'تماس با ما',
       html:
-        '<h4>پشتیبانی</h4>' +
-        '<p>برای هر پرسش، مشکل فنی یا گزارش تخلف می‌توانی به آدرس زیر ایمیل بزنی. این نشانی تا زمان راه‌اندازی واقعی پشتیبانی ممکن است فعال نباشد.</p>' +
-        '<p><a href="mailto:support@atadaty.ir">support@atadaty.ir</a></p>' +
+        '<h4>تماس با ما</h4>' +
+        '<p>برای پرسش‌ها و گزارش مشکل، با شماره زیر تماس بگیر:</p>' +
+        '<p class="contact-number"><a href="tel:09011193666">۰۹۰۱۱۱۹۳۶۶۶</a></p>' +
         '<h4>پیش از ارسال پیام</h4>' +
         '<ul>' +
         '<li>اگر مشکل فنی داری، نام مرورگر و نوع دستگاه را بنویس.</li>' +
@@ -4257,7 +4342,7 @@ table{max-width:100%;display:block;overflow-x:auto}
   function closePage() {
     if (!pModal) return;
     pModal.classList.remove('open');
-    document.body.style.overflow = '';
+    document.body.style.overflow = previousBodyOverflow;
   }
 
   document.querySelectorAll('[data-page]').forEach(function (a) {
@@ -4534,6 +4619,7 @@ table{max-width:100%;display:block;overflow-x:auto}
     } catch (e) {}
   }
 
+  // این هش قدیمی فقط برای حالت نمایشی محلی است؛ امنیت حساب واقعی نیازمند سرور است.
   function hash(s) {
     let h = 0;
     for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
@@ -4564,7 +4650,9 @@ table{max-width:100%;display:block;overflow-x:auto}
     }
   }
 
+  let previousBodyOverflow = '';
   function openModal(m) {
+    previousBodyOverflow = document.body.style.overflow;
     mode = m || 'signup';
     if (titleEl) titleEl.textContent = mode === 'signup' ? 'ساخت حساب' : 'ورود به حساب';
     if (submitBtn) submitBtn.textContent = mode === 'signup' ? 'ثبت‌نام کن' : 'وارد شو';
@@ -4608,7 +4696,7 @@ table{max-width:100%;display:block;overflow-x:auto}
       const name = (nameIn.value || '').trim().slice(0, 20);
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { toast('ایمیل معتبر نیست', 'warn'); return; }
-      if (pass.length < 4) { toast('رمز حداقل ۴ کاراکتر باشد', 'warn'); return; }
+      if (pass.length < 8) { toast('رمز باید حداقل ۸ کاراکتر باشد', 'warn'); return; }
 
       if (mode === 'signup') {
         if (!name) { toast('یک نام نمایشی بنویس', 'warn'); return; }
@@ -4639,19 +4727,7 @@ table{max-width:100%;display:block;overflow-x:auto}
     if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
   });
 
-  /* اگر کسی از فرم عضویت پایین صفحه ثبت‌نام کرد، برایش حساب ساخته شود */
-  document.addEventListener('atadaty:signup', function (e) {
-    const mail = String((e.detail && e.detail.email) || '').trim().toLowerCase();
-    if (!mail) return;
-    const users = loadUsers();
-    if (users[mail]) return;
-    const name = mail.split('@')[0].slice(0, 20) || 'گیمر';
-    users[mail] = { name: name, pass: hash('guest'), points: 100, ts: Date.now() };
-    saveUsers(users);
-    setSess(mail);
-    paint();
-    toast('حساب ' + name + ' ساخته شد — کارت حسابت کنار صفحه است 🎉', 'ok');
-  });
+  /* ساخت حساب با رمز پیش‌فرض «guest» حذف شد؛ ثبت‌نام باید از فرم اصلی و با رمز انتخابی انجام شود. */
 
   paint();
   window.atadutyRefreshRank = function(){
@@ -4873,5 +4949,125 @@ table{max-width:100%;display:block;overflow-x:auto}
 @media(max-width:600px){.profile-avatar{min-height:132px}.profile-avatar span,.profile-avatar .avatar-photo{width:76px;height:76px;font-size:47px}.profile-avatar small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.avatar-studio:before{animation:none}}
 </style>
+<script id="ataduty-account-fortune-boss-fixes">
+(function(){
+ 'use strict';const $=id=>document.getElementById(id);const USERS='atadaty-users-v1',SESSION='atadaty-session-v1';
+ function readUsers(){try{return JSON.parse(localStorage.getItem(USERS)||'{}')||{}}catch(e){return {}}}
+ function active(){const mail=(()=>{try{return localStorage.getItem(SESSION)||''}catch(e){return ''}})();const users=readUsers();return mail&&users[mail]?{mail,user:users[mail],users}:null}
+ function saveUsers(u){try{localStorage.setItem(USERS,JSON.stringify(u));return true}catch(e){return false}}
+ function refresh(){const a=active(),av=$('acc-av'),tools=$('account-tools'),nm=$('acc-name');if(!a){if(tools)tools.hidden=true;return}if(tools)tools.hidden=false;if(nm)nm.textContent=a.user.name||'گیمر';if(av){if(a.user.avatarData){av.innerHTML='';const img=document.createElement('img');img.src=a.user.avatarData;img.alt='آواتار حساب';av.appendChild(img)}else av.textContent=(a.user.name||'گ').trim().charAt(0).toUpperCase()}const inp=$('profile-edit-name');if(inp&&!inp.value)inp.value=a.user.name||''}
+ const toggle=$('profile-edit-toggle'),panel=$('profile-edit-panel'),save=$('profile-edit-save');if(toggle&&panel)toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;refresh()});
+ if(save)save.addEventListener('click',()=>{const a=active(),name=($('profile-edit-name')?.value||'').trim(),note=$('profile-edit-note');if(!a){if(note)note.textContent='اول وارد حسابت شو.';return}if(!name){if(note)note.textContent='نام نمایشی را وارد کن.';return}a.user.name=name;if(!saveUsers(a.users)){if(note)note.textContent='ذخیره نشد؛ فضای مرورگر را بررسی کن.';return}if(note)note.textContent='تغییرات ذخیره شد ✅';if($('acc-name'))$('acc-name').textContent=name;if($('acc-av')&&!a.user.avatarData)$('acc-av').textContent=name.charAt(0).toUpperCase()});
+ document.querySelectorAll('.profile-avatar').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img.avatar-photo');if(!img)return;const a=active();if(a){a.user.avatarData=img.src;a.user.avatarName=b.dataset.avatar||'آواتار';saveUsers(a.users);refresh()}}));
+ try{const a=active();if(a&&a.user.avatarName){const b=[...document.querySelectorAll('.profile-avatar')].find(x=>x.dataset.avatar===a.user.avatarName);if(b){b.classList.add('selected');if($('avatar-selected-name'))$('avatar-selected-name').textContent=a.user.avatarName;if($('avatar-selected-icon'))$('avatar-selected-icon').innerHTML=b.querySelector('img.avatar-photo')?.outerHTML||'⭐'}}}catch(e){}
+ refresh();setInterval(refresh,1200);
+ const fortunes=['امروز یک مرحله کوچک را با تمرکز رد می‌کنی؛ شروع کن!','یک ایده تازه به ذهنت می‌رسد؛ آن را یادداشت کن.','شانس امروزت در تمرین کردن است؛ مهارتت قوی‌تر می‌شود.','یک دوست می‌تواند هم‌تیمی خوبی برای چالش بعدی باشد.','امروز زمان امتحان کردن یک بازی یا مهارت تازه است.','با صبر جلو برو؛ رکورد بعدی نزدیک‌تر از چیزی است که فکر می‌کنی.','یک اتفاق خوب کوچک منتظر توجه توست.','امروز با یک انتخاب هوشمندانه از یک مرحله سخت عبور می‌کنی.','قدرت اصلی تو تمرین و پشتکارته؛ ادامه بده!','یک استراحت کوتاه و بعد یک شروع پرانرژی!'];
+ const draw=$('fortune-draw'),result=$('fortune-result');if(draw&&result)draw.addEventListener('click',()=>{let i=Math.floor(Math.random()*fortunes.length);try{const last=Number(sessionStorage.getItem('ataduty-last-fortune'));if(i===last)i=(i+1)%fortunes.length;sessionStorage.setItem('ataduty-last-fortune',String(i))}catch(e){}result.textContent='🔮 '+fortunes[i]});
+ const form=$('boss-chat-form'),log=$('boss-chat-log'),input=$('boss-chat-input');if(form&&log&&input){const replies=['پیامت دریافت شد! اینجا نسخه آزمایشی چت است؛ برای پاسخ واقعی با شماره تماس بگیر.','ممنون از پیشنهادت؛ آن را یادداشت کن و از بخش تماس با ما پیگیری کن.','برای گزارش باگ، نام بازی و کاری که انجام دادی را دقیق بنویس.','خوش اومدی به تیم عطا دیوتی! 👑'];form.addEventListener('submit',e=>{e.preventDefault();const v=input.value.trim();if(!v)return;const u=document.createElement('div');u.className='boss-msg user';u.textContent='شما: '+v;log.appendChild(u);input.value='';const r=document.createElement('div');r.className='boss-msg boss';r.textContent='👑 رئیس: '+replies[Math.floor(Math.random()*replies.length)];log.appendChild(r);log.scrollTop=log.scrollHeight})}
+})();
+</script>
+
+<style id="ataduty-owner-account-style">
+#acc-av.owner-avatar{display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 30% 20%,#fff8,#f7d66a55 30%,transparent 55%),linear-gradient(145deg,#8b5a00,#382052 55%,#071d38);border:2px solid #ffe58a;box-shadow:0 0 0 4px #ffd85b25,0 0 26px #ffd85b88}
+#acc-sub.owner-sub{color:#ffe58a;font-weight:900}
+#owner-return{display:none;width:100%;margin-top:8px;padding:10px;border:1px solid #f5d47a;border-radius:12px;background:linear-gradient(120deg,#5d3b06,#30204e);color:#fff;font-weight:900;cursor:pointer}
+#owner-return.show{display:block}
+.owner-tag{display:inline-block;margin-inline-start:5px;padding:3px 8px;border-radius:20px;background:#ffe58a;color:#30204e;font-size:11px;font-weight:900}
+</style>
+<script id="ataduty-owner-account">
+/* امنیت: نسخه HTML به‌تنهایی نمی‌تواند هویت مدیر را تأیید کند.
+   ورود خودکار و رمز ثابت مدیر حذف شده است؛ مدیریت واقعی باید از سرور امن انجام شود. */
+(function(){
+ 'use strict';
+ const SESSION='atadaty-session-v1';
+ try {
+   const current=localStorage.getItem(SESSION)||'';
+   if(current==='boss@ataduty.local') localStorage.removeItem(SESSION);
+ } catch(e) {}
+ const card=document.querySelector('.acc-card');
+ if(card && !document.getElementById('owner-security-note')){
+   const note=document.createElement('p');
+   note.id='owner-security-note';
+   note.setAttribute('role','status');
+   note.style.cssText='margin-top:10px;color:#f5c96b;font-size:12px;line-height:1.8';
+   note.textContent='حساب مدیر در این نسخه محلی و آزمایشی غیرفعال است؛ برای فعال‌سازی امن، ورود مدیر باید از طریق سرور انجام شود.';
+   card.appendChild(note);
+ }
+})();
+</script>
+
+
+<style id="ataduty-ai-support-style">
+#ad-ai-launch{position:fixed;z-index:9998;left:16px;bottom:18px;border:0;border-radius:999px;padding:13px 17px;background:linear-gradient(120deg,#6d28d9,#db2777);color:#fff;font:800 14px inherit;box-shadow:0 8px 28px #0006;cursor:pointer}
+#ad-ai-panel{position:fixed;z-index:9999;left:14px;bottom:76px;width:min(360px,calc(100vw - 28px));height:min(490px,calc(100dvh - 110px));background:#101426;color:#f8fafc;border:1px solid #8b5cf6;border-radius:18px;box-shadow:0 18px 55px #0009;display:none;overflow:hidden;font-family:inherit;direction:rtl}
+#ad-ai-panel.open{display:flex;flex-direction:column}#ad-ai-head{padding:13px 15px;background:linear-gradient(110deg,#5b21b6,#9d174d);display:flex;align-items:center;justify-content:space-between}#ad-ai-head strong{font-size:16px}#ad-ai-head small{display:block;opacity:.85;font-size:11px;margin-top:3px}#ad-ai-close{border:0;background:#ffffff22;color:white;border-radius:9px;padding:6px 10px;font-size:18px}#ad-ai-log{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:9px}#ad-ai-log .ad-bubble{max-width:88%;padding:10px 12px;border-radius:13px;line-height:1.8;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}#ad-ai-log .ad-bot{align-self:flex-start;background:#252b43;border:1px solid #41496a}#ad-ai-log .ad-user{align-self:flex-end;background:#5b21b6;color:white}#ad-ai-form{display:flex;gap:7px;padding:10px;border-top:1px solid #343b55}#ad-ai-input{min-width:0;flex:1;background:#080d1b;border:1px solid #59617b;border-radius:10px;padding:10px;color:white;font:inherit;font-size:13px}#ad-ai-send{border:0;border-radius:10px;padding:0 14px;background:#7c3aed;color:white;font-weight:800}#ad-ai-note{font-size:10px;color:#aab1c8;padding:0 12px 9px}#ad-ai-send:disabled{opacity:.5}
+</style>
+<button id="ad-ai-launch" type="button" aria-expanded="false" aria-controls="ad-ai-panel">🤖 پشتیبانی هوشمند</button>
+<section id="ad-ai-panel" aria-label="پشتیبانی هوشمند Ataduty" aria-live="polite">
+ <header id="ad-ai-head"><div><strong>🤖 Ataduty AI</strong><small>دستیار راهنمای سایت</small></div><button id="ad-ai-close" type="button" aria-label="بستن">×</button></header>
+ <div id="ad-ai-log"><div class="ad-bubble ad-bot">سلام گیمر! 👋 من دستیار Ataduty هستم. درباره حساب، بازی‌ها، امتیازها یا مشکلات سایت بپرس.</div></div>
+ <form id="ad-ai-form"><input id="ad-ai-input" maxlength="500" autocomplete="off" placeholder="پیامت رو بنویس..." aria-label="پیام به پشتیبانی" required><button id="ad-ai-send" type="submit">ارسال</button></form>
+ <div id="ad-ai-note">نسخه آزمایشی: پاسخ‌های راهنما محلی هستند؛ اتصال به هوش مصنوعی واقعی نیازمند راه‌اندازی امن سرور است. رمز عبور یا اطلاعات خصوصی نفرست.</div>
+</section>
+<script id="ataduty-ai-support-script">
+(()=>{
+ const launch=document.getElementById('ad-ai-launch'),panel=document.getElementById('ad-ai-panel'),close=document.getElementById('ad-ai-close'),form=document.getElementById('ad-ai-form'),input=document.getElementById('ad-ai-input'),log=document.getElementById('ad-ai-log'),send=document.getElementById('ad-ai-send');
+ if(!launch||!panel||!form||!input||!log)return;
+ const open=()=>{panel.classList.add('open');launch.setAttribute('aria-expanded','true');input.focus()};
+ const shut=()=>{panel.classList.remove('open');launch.setAttribute('aria-expanded','false');launch.focus()};
+ launch.addEventListener('click',()=>panel.classList.contains('open')?shut():open());close.addEventListener('click',shut);
+ function bubble(text,who){const d=document.createElement('div');d.className='ad-bubble '+(who==='user'?'ad-user':'ad-bot');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+ function localAnswer(q){const t=q.toLowerCase();
+  if(/سلام|درود|hi|hello/.test(t))return 'سلام! خوش اومدی به Ataduty 🎮 چه کمکی از دستم برمیاد؟';
+  if(/امتیاز|جایزه|کد/.test(t))return 'برای امتیاز گرفتن، بازی را کامل کن و اگر دکمه دریافت امتیاز نمایش داده شد، آن را بزن. کد جایزه را فقط در بخش مخصوص خودش وارد کن. اگر امتیاز ثبت نشد، نام بازی و اتفاقی که افتاده را برای مدیر گزارش کن.';
+  if(/رتبه|جدول|لیدربورد/.test(t))return 'رتبه‌بندی بر اساس امتیازهای ثبت‌شده کاربران نمایش داده می‌شود. ممکن است پس از ثبت امتیاز، برای به‌روزرسانی صفحه نیاز به تازه‌سازی داشته باشی.';
+  if(/حساب|ثبت.?نام|ورود|پروفایل|آواتار/.test(t))return 'برای استفاده از امکانات حساب، وارد بخش حساب کاربری شو و مراحل ورود یا ساخت حساب را انجام بده. اطلاعات ورودت را با هیچ‌کس به اشتراک نگذار.';
+  if(/بازی|باز نمیشه|باگ|خطا|مشکل/.test(t))return 'برای بررسی مشکل، نام بازی، مدل دستگاه و کاری که درست قبل از خطا انجام دادی را بنویس. یک‌بار صفحه را تازه‌سازی کن؛ اگر مشکل ادامه داشت به مدیر سایت گزارش بده.';
+  if(/رئیس|مدیر|عطا|تماس/.test(t))return 'برای پیام به مدیر، از بخش «چت با رئیس» یا راه ارتباطی‌ای که در صفحه تماس با ما درج شده استفاده کن.';
+  return 'هنوز جواب دقیق این سؤال را در راهنمای آزمایشی ندارم. لطفاً سؤالت را درباره حساب، بازی، امتیاز یا رتبه‌بندی مشخص‌تر بنویس یا از بخش چت با رئیس کمک بگیر.';
+ }
+ form.addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();if(!q)return;bubble(q,'user');input.value='';send.disabled=true;const wait=bubble('در حال بررسی پیام…','bot');
+  try{const response=await fetch('/api/support-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});if(!response.ok)throw new Error('offline');const data=await response.json();wait.textContent=(typeof data.reply==='string'&&data.reply.trim())?data.reply:'پاسخی دریافت نشد.';}
+  catch(_){wait.textContent=localAnswer(q)}finally{send.disabled=false;input.focus();log.scrollTop=log.scrollHeight;}
+ });
+})();
+</script>
+
+
+<style id="ataduty-security-style">
+#ad-security-launch{position:fixed;right:16px;bottom:18px;z-index:9997;border:1px solid #65e6b5;background:linear-gradient(135deg,#102b32,#17204a);color:#eafff8;border-radius:16px;padding:12px 15px;font-weight:900;box-shadow:0 8px 28px #0007;cursor:pointer}
+#ad-security-panel{position:fixed;right:14px;bottom:76px;width:min(370px,calc(100vw - 28px));max-height:70vh;overflow:auto;z-index:9997;display:none;background:#101827;color:#eef6ff;border:1px solid #3caa91;border-radius:18px;padding:16px;box-shadow:0 16px 50px #000a;font-family:inherit}
+#ad-security-panel.open{display:block}#ad-security-panel h3{margin:0 0 8px;font-size:19px}#ad-security-panel p{line-height:1.7;font-size:13px;color:#c7d6e5}#ad-security-panel .ad-sec-row{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ffffff18;font-size:13px}#ad-security-panel .ad-sec-state{margin-right:auto;color:#80e7ba;font-weight:900;white-space:nowrap}#ad-security-panel button.ad-sec-close{width:100%;margin-top:12px;border:0;border-radius:10px;padding:10px;background:#245b55;color:white;font-weight:800}
+</style>
+<button id="ad-security-launch" type="button" aria-expanded="false">🛡️ امنیت سایت</button>
+<section id="ad-security-panel" aria-label="وضعیت امنیت سایت" aria-live="polite">
+ <h3>🛡️ سپر امنیتی عطا دیوتی</h3>
+ <p>قوانین ضدتقلب فعال در رابط سایت. برای جلوگیری واقعی از هک و دست‌کاری امتیازها، بررسی نهایی باید روی سرور انجام شود.</p>
+ <div class="ad-sec-row"><span>جلوگیری از دریافت چندباره یک جایزه در رابط کاربری</span><b class="ad-sec-state">فعال</b></div>
+ <div class="ad-sec-row"><span>اعتبارسنجی کد جایزه در سرور</span><b class="ad-sec-state">نیازمند API</b></div>
+ <div class="ad-sec-row"><span>ثبت امتیاز و رتبه در پایگاه داده امن</span><b class="ad-sec-state">نیازمند سرور</b></div>
+ <div class="ad-sec-row"><span>بررسی رفتار مشکوک و گزارش مدیریتی</span><b class="ad-sec-state">نیازمند سرور</b></div>
+ <p><b>قانون:</b> چیت، دست‌کاری امتیاز و جعل کد جایزه ممنوع است. حساب مشکوک باید برای بررسی علامت‌گذاری شود، نه اینکه بدون بررسی خودکار برای همیشه حذف شود.</p>
+ <button class="ad-sec-close" type="button" id="ad-security-close">بستن</button>
+</section>
+<script id="ataduty-security-script">
+(()=>{'use strict';
+ const launch=document.getElementById('ad-security-launch'),panel=document.getElementById('ad-security-panel'),close=document.getElementById('ad-security-close');
+ if(!launch||!panel||!close)return;
+ const toggle=show=>{panel.classList.toggle('open',show);launch.setAttribute('aria-expanded',String(show));};
+ launch.addEventListener('click',()=>toggle(!panel.classList.contains('open')));close.addEventListener('click',()=>toggle(false));
+ // Front-end duplicate-click guard only. Server-side idempotency is still required.
+ const recent=new Map();
+ document.addEventListener('click',e=>{
+   const el=e.target&&e.target.closest('button,[role="button"]'); if(!el)return;
+   const label=((el.id||'')+' '+(el.textContent||'')).toLowerCase();
+   if(!/(دریافت امتیاز|گرفتن امتیاز|ثبت جایزه|claim reward|collect points)/.test(label))return;
+   const key=el.id||label.slice(0,100),now=Date.now(),last=recent.get(key)||0;
+   if(now-last<1200){e.preventDefault();e.stopImmediatePropagation();el.setAttribute('aria-disabled','true');setTimeout(()=>el.removeAttribute('aria-disabled'),1200);return;}
+   recent.set(key,now);
+ },true);
+})();
+</script>
+
 </body>
 </html>
